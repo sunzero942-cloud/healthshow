@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长寿智伴 | AI健康咨询助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .demo-btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #667eea;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .problem-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .screenshot-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.05);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .scenarios {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .scenario-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .tech-stack {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .business-model {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .model-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .main-content {
+                padding: 40px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🏥</div>
+            <h1>长寿智伴 | AI健康咨询助手</h1>
+            <p class="tagline">面向居家老人的轻量级AI健康咨询工具，帮助用户通过日常健康数据获取个性化生活建议</p>
+            <a href="https://sunzero942-cloud.github.io/health/" target="_blank" class="demo-btn">立即体验 Demo</a>
+        </header>
+
+        <div class="main-content">
+            <div class="section">
+                <h2 class="section-title">解决的问题</h2>
+                <div class="problem-box">
+                    老年人慢性病管理碎片化，缺乏简单易懂的日常健康指导；现有方案操作复杂、功能偏监控而非主动干预。
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">核心功能</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">👤</div>
+                        <div class="feature-title">用户建档</div>
+                        <div class="feature-desc">记录年龄、慢性病史、日常用药</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-title">数据录入</div>
+                        <div class="feature-desc">血压、血糖、步数、睡眠时长</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <div class="feature-title">智能分析</div>
+                        <div class="feature-desc">基于医学指南阈值，自动判断健康状态</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <div class="feature-title">建议输出</div>
+                        <div class="feature-desc">生成针对性的饮食、运动、用药提醒</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">产品展示</h2>
+                <div class="screenshots">
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185543.png" alt="产品截图1">
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185630.png" alt="产品截图2">
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185644.png" alt="产品截图3">
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185705.png" alt="产品截图4">
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185718.png" alt="产品截图5">
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185732.png" alt="产品截图6">
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185753.png" alt="产品截图7">
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="image/屏幕截图 2026-04-17 185816.png" alt="产品截图8">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">适用场景</h2>
+                <div class="scenarios">
+                    <span class="scenario-tag">居家老人日常健康自测</span>
+                    <span class="scenario-tag">子女远程关注</span>
+                    <span class="scenario-tag">社区养老服务补充</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">商业设计</h2>
+                <div class="business-model">
+                    <span class="model-badge">免费基础版 + 增值服务</span>
+                    <p style="margin-top: 15px; color: #666;">专家咨询 · 营养餐配送 · 康复训练</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">技术实现</h2>
+                <div class="tech-stack">
+                    Replit平台 + 规则引擎（前端逻辑），通过AI辅助编码快速完成可交互原型
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 长寿智伴 | AI健康咨询助手</p>
+        </footer>
+    </div>
+</body>
+</html>
